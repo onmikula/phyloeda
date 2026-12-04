@@ -3,9 +3,7 @@
 #' @description
 #' Runs IQ-TREE analysis specified by the arguments, including post-processing of the output files.
 #' 
-#' @param command a character string with the system command. If not supplied, either "iqtree2" or "iqtree.exe" is used,
-#'   depending on the platform. Also the path to directory with the appropriate binary file can be specified
-#'   instead of the command itself.
+#' @param command a character string with the system command. If not supplied, it is found internally. 
 #' @param args a character vector in the form accepted by `args` argument of [base::system2] or a data frame with arguments
 #'   to `command` (argument names in the 1st column, values in the 2nd column) or a name of a tab-delimited file with the arguments.
 #' @param prefix a character string with prefix for all output files. It has priority over the specification
@@ -25,12 +23,8 @@
 run_iqtree <- function(command, args, prefix, outdir, retain, coding=FALSE, stdout="", stderr="") {
 
 	if (missing(command)) {
-		command <- ifelse(.Platform$OS.type == "unix", "iqtree2", "iqtree.exe")
+		command <- iqtree_path()
 	}
-	if (dir.exists(command)) {
-		command <- paste0(sub("\\/$", "", command), ifelse(.Platform$OS.type == "unix", "/iqtree2", "/iqtree.exe"))
-	}
-
 	if (missing(args)) {
 		stop("The 'args' argument was not specified with no default.")
 	}

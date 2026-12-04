@@ -16,9 +16,7 @@ run_iqtree(
 )
 }
 \arguments{
-\item{command}{a character string with the system command. If not supplied, either "iqtree2" or "iqtree.exe" is used,
-depending on the platform. Also the path to directory with the appropriate binary file can be specified
-instead of the command itself.}
+\item{command}{a character string with the system command. If not supplied, it is found internally.}
 
 \item{args}{a character vector in the form accepted by \code{args} argument of \link[base:system2]{base::system2} or a data frame with arguments
 to \code{command} (argument names in the 1st column, values in the 2nd column) or a name of a tab-delimited file with the arguments.}
